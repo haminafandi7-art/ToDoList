@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo list</title>
+</head>
+<style>
+    body{
+       background-color: #7ec1ff;
+    }
+</style>
+<body>
+    
+     <h1>Todo list</h1>
+    <input type="text" value="">
+    <button>add task</button>
+   <ul>
+
+   </ul>
+   
+</body>
+<script>
+    let input = document.querySelector("input")
+    let button = document.querySelector("button")
+
+    button.addEventListener("click",()=>{
+        console.log(input.value)
+        let list = document.createElement("li")
+        list.textContent = input.value
+        document.querySelector("ul").append(list)
+        input.value = ""
+        list.addEventListener("click",()=>{
+            list.remove()
+        })
+       
+    })
+</script>
+</html>
